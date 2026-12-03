@@ -19,3 +19,18 @@ python -m streamlit run app.py
 ```
 
 The app loads `data/demo_alloys.csv` automatically; it has no upload step. Its example alloy is `Ag1Al19.8Co19.8Cu4.95Zr54.45`. The bundled property values are synthetic and demonstrate the workflow only. Replace the CSV with experimental measurements before using predictions in research conclusions. See [metallic_glass_gfa/README.md](metallic_glass_gfa/README.md) for the existing research implementation's instructions.
+
+## Run with Docker
+
+From the repository root, build and start the GlassFormAI container:
+
+```powershell
+docker build -t glassformai .
+docker run --rm --name glassformai -p 8501:8501 glassformai
+```
+
+Open `http://localhost:8501` and click **Train, test, and predict GFA** to display the outcome. Docker makes the app available on this computer; sharing it over the internet requires deploying the image to a hosting service.
+
+## Deploy publicly on Render
+
+The root `render.yaml` configures a free Render web service that builds this Dockerfile. Push the repository to GitHub, sign in at [Render](https://dashboard.render.com/), create a Blueprint, and select this repository and its `main` branch. Render will build and deploy the app and assign a public `onrender.com` URL. Free services can spin down while idle, so the first visit after inactivity may take about a minute. Click **Train, test, and predict GFA** after the app loads.
