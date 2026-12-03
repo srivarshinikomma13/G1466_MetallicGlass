@@ -89,6 +89,7 @@ def _make_model(model_name: str):
     return make_pipeline(StandardScaler(), Ridge(alpha=1.0))
 
 
+@st.cache_data(show_spinner=False)
 def train_models(
     data: pd.DataFrame, target_cols: list[str], model_names: list[str], composition_col: str
 ) -> tuple[dict, pd.DataFrame, dict[str, dict[str, pd.Series]]]:
@@ -164,6 +165,10 @@ def main() -> None:
         "the corresponding measurements are available). It ranks compositions already in the "
         "dataset; its estimates are not a universal GFA class or experimental validation."
     )
+    st.info(
+        "The default analysis runs automatically. After changing the formula, properties, or "
+        "models, click the button to refresh the results."
+    )
     st.write(f"**Example alloy:** `{EXAMPLE_FORMULA}`")
     formula_to_examine = st.text_input(
         "Alloy formula to analyze", value=EXAMPLE_FORMULA, key="gfa_example_formula"
@@ -229,11 +234,14 @@ def main() -> None:
         "Models to train and compare", MODEL_NAMES, default=MODEL_NAMES
     )
 
-    if st.button(
+    run_analysis = st.button(
         "🚀 Train, test, and predict GFA",
         type="primary",
         width="stretch",
         disabled=not example_formula_valid,
+    )
+    if run_analysis or (
+        "gfa_models" not in st.session_state and target_cols and model_names
     ):
         if not target_cols:
             st.error("Choose at least one numeric property to model.")

@@ -5,7 +5,7 @@ The original research implementation and its datasets, models, and reports remai
 
 ## GlassFormAI outcome
 
-Enter an alloy formula and click **Train, test, and predict GFA**. The app checks and normalizes the alloy composition, compares selected regressors on a shared 80/20 holdout split, reports evaluation metrics, then refits the inference models on all valid rows and predicts the example alloy's available properties and GFA-related indicators (`Dmax`, `Zmax`, and `Tx - Tg`). Indicators are model estimates, not a calibrated probability or universal good/poor classification.
+The app automatically runs the default analysis when opened. Enter an alloy formula and click **Train, test, and predict GFA** to refresh the results after changing the formula, properties, or models. The app checks and normalizes the alloy composition, compares selected regressors on a shared 80/20 holdout split, reports evaluation metrics, then refits the inference models on all valid rows and predicts the example alloy's available properties and GFA-related indicators (`Dmax`, `Zmax`, and `Tx - Tg`). Indicators are model estimates, not a calibrated probability or universal good/poor classification.
 
 ## Run GlassFormAI
 
