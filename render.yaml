@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: g1466-metallic-glass
-    runtime: docker
-    plan: free
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
-    healthCheckPath: /_stcore/health
